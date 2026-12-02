@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+		
+	<title>CSC 225 - Final Project 1</title>
+</head>
+
+<body>
+
+	<br>
+	<div class="jumbotron jumbotron-fluid">
+		<div class="container">
+			<center>
+				<h1 class="display-4">Magic the Gathering Card Search</h1>
+				<p class="lead">CSC 225 Final Project</p>
+			</center>
+		</div>
+	</div>
+	
+	<ul class="nav justify-content-center">
+		<li class="nav-item">
+			<a class="nav-link active" aria-current="page" href="#">Navigation</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/index.html">Main Page</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/lab3.html">Lab 3</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/lab4.html">Lab 4</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/lab5.html">Lab 5</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/lab6.html">Lab 6</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link disabled" aria-disabled="true">MTG Card Search</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="/finalProj2.html">Random MTG Card</a>
+		</li>
+	</ul>
+	<br>
+	
+	<main class="container pb-5" style="max-width: 1100px;">
+
+		<!--Search form with "standard" terms-->
+		<form id="searchForm" class="bg-light border rounded p-3 mb-4">
+			<div class="row g-3">
+				<div class="col-md-3">
+					<label for="name" class="form-label">Card name</label>
+					<input type="text" class="form-control" id="name" placeholder="e.g. Lightning">
+				</div>
+				<div class="col-md-3">
+					<label for="oracle" class="form-label">Rules text</label>
+					<input type="text" class="form-control" id="oracle" placeholder="e.g. draw a card">
+				</div>
+				<div class="col-md-3">
+					<label for="type" class="form-label">Type</label>
+					<input type="text" class="form-control" id="type" placeholder="e.g. dragon">
+				</div>
+				<div class="col-md-3">
+					<label for="set" class="form-label">Set code</label>
+					<input type="text" class="form-control" id="set" pattern="[A-Za-z0-9]{2,6}" title="2 to 6 letters or numbers" placeholder="e.g. mh3">
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label d-block">Colors</label>
+					<div class="form-check form-check-inline"><input class="form-check-input color" type="checkbox" value="w" id="cW"><label class="form-check-label" for="cW">White</label></div>
+					<div class="form-check form-check-inline"><input class="form-check-input color" type="checkbox" value="u" id="cU"><label class="form-check-label" for="cU">Blue</label></div>
+					<div class="form-check form-check-inline"><input class="form-check-input color" type="checkbox" value="b" id="cB"><label class="form-check-label" for="cB">Black</label></div>
+					<div class="form-check form-check-inline"><input class="form-check-input color" type="checkbox" value="r" id="cR"><label class="form-check-label" for="cR">Red</label></div>
+					<div class="form-check form-check-inline"><input class="form-check-input color" type="checkbox" value="g" id="cG"><label class="form-check-label" for="cG">Green</label></div>
+				</div>
+				<div class="col-md-3">
+					<label for="rarity" class="form-label">Rarity</label>
+					<select class="form-select" id="rarity">
+						<option value="">Any</option>
+						<option value="common">Common</option>
+						<option value="uncommon">Uncommon</option>
+						<option value="rare">Rare</option>
+						<option value="mythic">Mythic</option>
+					</select>
+				</div>
+				<div class="col-md-3">
+					<label for="format" class="form-label">Legal in</label>
+					<select class="form-select" id="format">
+						<option value="">Any format</option>
+						<option value="standard">Standard</option>
+						<option value="modern">Modern</option>
+						<option value="legacy">Legacy</option>
+						<option value="commander">Commander</option>
+						<option value="pauper">Pauper</option>
+					</select>
+				</div>
+				<div class="col-md-2">
+					<label for="mv" class="form-label">Mana value</label>
+					<input type="number" class="form-control" id="mv" min="0" max="16" step="1">
+				</div>
+
+				<div class="col-12">
+					<label for="raw" class="form-label">Direct Scryfall syntax</label>
+					<input type="text" class="form-control" id="raw" placeholder="e.g. power>=4 is:reprint">
+					<div class="form-text">
+						Added to the filters above.
+						<a href="https://scryfall.com/docs/syntax" target="_blank">Scryfall syntax guide</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="mt-3">
+				<button id="searchBtn" type="submit" class="btn btn-primary">Search</button>
+				<button type="reset" class="btn btn-outline-secondary">Reset</button>
+			</div>
+		</form>
+
+		<!--Error and result message display-->
+		<p id="message" class="text-center"></p>
+
+		<!--Card display-->
+		<div id="results" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3"></div>
+
+		<!--Load more cards-->
+		<div class="text-center mt-4">
+			<button id="moreBtn" type="button" class="btn btn-outline-primary d-none">Load More</button>
+		</div>
+		
+		<br>
+		<hr>
+		<p class="text-center">December 2, 2026 by Donald Salvato</p>
+		
+	</main>
+
+	<script>
+		//All the page element variables
+		const form = document.getElementById("searchForm");
+		const searchBtn = document.getElementById("searchBtn");
+		const moreBtn = document.getElementById("moreBtn");
+		const message = document.getElementById("message");
+		const results = document.getElementById("results");
+
+		//Lets the load more button "remember" the next page of cards
+		let nextPageUrl = null;
+
+		//Reads the form and creates a proper query for the API
+		function buildQuery() {
+			const parts = [];
+
+			const name = document.getElementById("name").value.trim();
+			const oracle = document.getElementById("oracle").value.trim();
+			const type = document.getElementById("type").value.trim();
+			const set = document.getElementById("set").value.trim();
+			const rarity = document.getElementById("rarity").value;
+			const format = document.getElementById("format").value;
+			const mv = document.getElementById("mv").value;
+
+			//Text search goes in quotes, user-entered quotes are scrubbed
+			if (name) parts.push('name:"' + name.replace(/"/g, "") + '"');
+			if (oracle) parts.push('o:"' + oracle.replace(/"/g, "") + '"');
+
+			//Each word in the type box becomes its own filter
+			if (type) {
+				for (const word of type.split(" ")) {
+					if (word) parts.push("t:" + word);
+				}
+			}
+
+			//Collect the letters of every checked color box (w, u, b, r, g).
+			//"c>=" means the card has at least those colors.
+			let colors = "";
+			for (const box of document.querySelectorAll(".color")) {
+				if (box.checked) colors += box.value;
+			}
+			if (colors) parts.push("c>=" + colors);
+
+			if (rarity) parts.push("r:" + rarity);
+			if (format) parts.push("f:" + format);
+			if (mv !== "") parts.push("mv=" + mv);
+			if (set) parts.push("s:" + set.toLowerCase());
+
+			//Direct syntax goes in as is
+			const raw = document.getElementById("raw").value.trim();
+			if (raw) parts.push(raw);
+
+			return parts.join(" ");
+		}
+
+		//Gets the picture of the card itself, with allowance for double-sided cards
+		function getImage(card) {
+			if (card.image_uris) return card.image_uris.normal;
+			if (card.card_faces && card.card_faces[0].image_uris) return card.card_faces[0].image_uris.normal;
+			return null;
+		}
+
+		//Shows the actual cards, 1:1 with cards returned by Scryfall
+		function showCards(cards) {
+			for (const card of cards) {
+				const col = document.createElement("div");
+				col.className = "col";
+
+				const box = document.createElement("div");
+				box.className = "card h-100";
+
+				//Picture, skipped if the card has no image
+				const imgUrl = getImage(card);
+				if (imgUrl) {
+					const img = document.createElement("img");
+					img.src = imgUrl;
+					img.alt = card.name;
+					img.className = "card-img-top";
+					img.loading = "lazy"; //only load pictures as they scroll into view
+					box.appendChild(img);
+				}
+
+				// Text under the picture: name, type, and set
+				const body = document.createElement("div");
+				body.className = "card-body";
+
+				const title = document.createElement("h5");
+				title.className = "card-title";
+				title.textContent = card.name;
+
+				const typeLine = document.createElement("p");
+				typeLine.className = "card-text mb-1";
+				typeLine.textContent = card.type_line;
+
+				const setName = document.createElement("p");
+				setName.className = "card-text text-muted small mb-2";
+				setName.textContent = card.set_name;
+
+				// Link to the card's page on Scryfall in a new tab
+				const link = document.createElement("a");
+				link.href = card.scryfall_uri;
+				link.target = "_blank";
+				link.className = "btn btn-sm btn-outline-primary";
+				link.textContent = "View on Scryfall";
+
+				body.append(title, typeLine, setName, link);
+				box.appendChild(body);
+				col.appendChild(box);
+				results.appendChild(col);
+			}
+		}
+
+		//Gets one page of results at a time for both initial search and load more
+		async function loadPage(url) {
+			searchBtn.disabled = true;
+			moreBtn.disabled = true;
+			message.textContent = "Searching...";
+
+			try {
+				const res = await fetch(url, { method: "GET" });
+				const data = await res.json();
+
+				//Scryfall 404 resolution
+				if (!res.ok) {
+					message.textContent = data.details || "No cards found.";
+					moreBtn.classList.add("d-none");
+					return;
+				}
+
+				showCards(data.data);
+				message.textContent = "Found " + data.total_cards + " cards.";
+
+				//Remember extra pages and show the load more button if they exist
+				if (data.has_more) {
+					nextPageUrl = data.next_page;
+					moreBtn.classList.remove("d-none");
+				} else {
+					nextPageUrl = null;
+					moreBtn.classList.add("d-none");
+				}
+			} catch (error) {
+				//In case there's no internet or Scryfall is down
+				message.textContent = "Could not reach Scryfall. Please try again.";
+			}
+
+			searchBtn.disabled = false;
+			moreBtn.disabled = false;
+		}
+
+		//Search button
+		form.addEventListener("submit", function (event) {
+			event.preventDefault(); //stop the page from reloading
+
+			const query = buildQuery();
+
+			//Makes sure there's at least one search term to make Scryfall field the request
+			if (query === "") {
+				message.textContent = "Please fill in at least one search field.";
+				return;
+			}
+
+			// Clear the old results, then ask for the first page of new ones
+			results.innerHTML = "";
+			const url = "https://api.scryfall.com/cards/search?q=" + encodeURIComponent(query);
+			loadPage(url);
+		});
+
+		//Reset button to clear search terms, messages, and cards
+		form.addEventListener("reset", function () {
+			results.innerHTML = "";
+			message.textContent = "";
+			moreBtn.classList.add("d-none");
+		});
+
+		//Load more button
+		moreBtn.addEventListener("click", function () {
+			if (nextPageUrl) loadPage(nextPageUrl);
+		});
+	</script>
+	
+</body>
+</html>
